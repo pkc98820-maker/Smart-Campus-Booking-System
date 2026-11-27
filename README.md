@@ -1,52 +1,221 @@
 # Smart Campus Resource & Lab Booking Management System
 
-A complete starter capstone project using React (Vite), Express, and MySQL.
-This package is self-contained and does not require MongoDB.
+A web-based platform designed to simplify the management and booking of campus resources, laboratories, and facilities. The system allows users to view resources, manage bookings, and handle booking requests through a centralized dashboard.
 
-## Features
-- Dashboard summary
-- Booking list with search and status filters
-- Approve / reject pending bookings
-- Resource list
-- User list
-- MySQL schema with sample data (12 resources, 10 users, 46 bookings)
-- REST API
+## 1. Project Overview
 
-## Requirements
-- Node.js 18+
-- MySQL Server 8+
-- VS Code (recommended)
+The **Smart Campus Resource & Lab Booking Management System** is a DBMS-based web application developed to make campus resource management easier, faster, and more organized.
 
-## 1. Create the database
-Open MySQL Workbench or the MySQL command line and run the complete file:
-`database/smart_campus_db.sql`
+It provides a centralized platform for managing campus resources, booking records, users, and booking approvals.
 
-It creates `smart_campus_db`, tables, and sample records.
+## 2. Problem Statement
 
-## 2. Configure backend
-Open `backend/.env.example`, make a copy named `.env`, then enter your own MySQL password in `DB_PASSWORD`.
-Do not share your password.
+In many educational institutions, managing laboratories, classrooms, and other campus resources manually can be time-consuming and inefficient.
 
-## 3. Install and start backend
-In a terminal:
+Manual booking processes may lead to:
+- Double booking of resources.
+- Difficulty tracking booking requests.
+- Time-consuming approval processes.
+- Poor record management.
+- Lack of centralized information.
+
+This project aims to solve these problems through a computerized booking management system.
+
+## 3. Project Objectives
+
+- Provide a centralized resource booking platform.
+- Simplify booking management.
+- Allow administrators to approve or reject booking requests.
+- Maintain organized records of resources and users.
+- Reduce manual work and booking conflicts.
+- Provide a simple and user-friendly interface.
+
+## 4. Key Features
+
+- **Dashboard:** Displays booking statistics and system information.
+- **Booking Management:** View and search booking records.
+- **Booking Approval:** Approve or reject pending booking requests.
+- **Resource Management:** View available campus resources.
+- **User Management:** View registered users.
+- **Database Integration:** Stores and manages records using MySQL.
+- **REST API:** Connects the frontend with the backend.
+
+## 5. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React.js (Vite) | Frontend development |
+| HTML | Page structure |
+| CSS | Styling and layout |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MySQL | Relational database |
+| Git & GitHub | Version control |
+
+## 6. System Architecture
+
+The project follows a three-layer architecture:
+
+1. **Frontend Layer:** React-based user interface.
+2. **Backend Layer:** Node.js and Express.js handle API requests and application logic.
+3. **Database Layer:** MySQL stores users, resources, bookings, and related records.
+
+## 7. Database Management
+
+The project uses MySQL as its relational database management system.
+
+**Database Name:** `smart_campus_db`
+
+The database includes tables for managing:
+- Users
+- Departments
+- Locations
+- Resource Types
+- Resources
+- Bookings
+- Booking Items
+- Approvals
+- Maintenance
+- Usage Logs
+- Cancellations
+
+The database also contains sample records for demonstration and testing.
+
+## 8. Project Structure
+
+```text
+Smart-Campus-Booking-System/
+│
+├── backend/
+│   ├── db.js
+│   ├── server.js
+│   ├── package.json
+│   └── .env.example
+│
+├── database/
+│   └── smart_campus_db.sql
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── main.jsx
+│   │   └── style.css
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+│
+├── .gitignore
+└── README.md
+```
+
+## 9. Installation and Setup
+
+### Prerequisites
+
+- Node.js 18 or above
+- MySQL Server 8 or above
+- VS Code
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/pkc98820-maker/Smart-Campus-Booking-System.git
+cd Smart-Campus-Booking-System
+```
+
+### Step 2: Configure the Database
+
+Open MySQL Workbench and configure the `smart_campus_db` database.
+
+The SQL file is available at:
+
+```text
+database/smart_campus_db.sql
+```
+
+**Important:** The SQL script drops and recreates the project database. Back up existing data before running it. If you already have the database and want to preserve its records, do not execute the reset script.
+
+### Step 3: Configure Backend
+
+Go to the backend folder:
+
 ```bash
 cd backend
+```
+
+Create a `.env` file using `.env.example` and enter your MySQL configuration:
+
+```env
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=smart_campus_db
+DB_PORT=3306
+PORT=5000
+```
+
+Keep your actual `.env` file private. Never upload passwords to GitHub.
+
+### Step 4: Start Backend
+
+```bash
 npm install
 npm run dev
 ```
-Backend: http://localhost:5000
-Test: http://localhost:5000/api/health
 
-## 4. Install and start frontend
+Backend URL:
+
+`http://localhost:5000`
+
+Health Check:
+
+`http://localhost:5000/api/health`
+
+### Step 5: Start Frontend
+
 Open a second terminal:
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-Open the URL printed by Vite (usually http://localhost:5173).
 
-## Important
-- The SQL script resets only this project's database by dropping and recreating `smart_campus_db`. Back up any existing data before running it.
-- If you want to keep your existing database and its 46 bookings, do NOT run the SQL script. Instead, configure `.env` to connect to your existing database.
-- If the API reports `Access denied for user 'root'`, the password in `backend/.env` does not match the actual MySQL root password. This is a MySQL account issue, not a React issue.
+Open the local URL displayed by Vite, usually:
+
+`http://localhost:5173`
+
+## 10. Sample Database Information
+
+The project database includes sample records:
+
+- 12 Resources
+- 10 Registered Users
+- 46 Bookings
+- 12 Pending Requests (as shown in the sample dashboard)
+
+## 11. Advantages
+
+- Centralized resource management.
+- Easy booking tracking.
+- Reduced manual work.
+- Organized database records.
+- Simple and user-friendly dashboard.
+- Faster booking approval process.
+
+## 12. Future Scope
+
+- Student and faculty login authentication.
+- Role-based access control.
+- Real-time resource availability.
+- Automatic booking conflict detection.
+- Email notifications for booking updates.
+- Advanced reports and analytics.
+
+## 13. Conclusion
+
+The Smart Campus Resource & Lab Booking Management System provides a centralized solution for managing campus resources and booking requests. It combines a React frontend, Express backend, and MySQL database to make resource management more efficient, organized, and accessible.
+
+---
+
+**Developed as a DBMS Capstone Project.**
